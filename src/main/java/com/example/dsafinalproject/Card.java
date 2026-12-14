@@ -1,5 +1,3 @@
-package com.example.dsafinalproject;
-
 public class Card {
     private int num;
 
@@ -19,17 +17,25 @@ public class Card {
     }
 
     /**
-     * oi make this into proper javadoc oopsies
-     * b/c # of chances = face value - 10:
-     * for example: Queen's value is 13, 13-10 = 3 chances
+     * When the card is a face value, return the correct
+     * amount of chances each face should return.
+     *
      * @return number of chances a face card will give
      */
-    public int getChances() {
+    public int getChances(){
         if (isFace()){
             return num - 10;
         }
         else {
             return 0;
         }
+    }
+
+    public boolean equals(Card card){
+        return num == card.getValue();
+    }
+
+    public boolean equals (int number){
+        return num == number;
     }
 }
