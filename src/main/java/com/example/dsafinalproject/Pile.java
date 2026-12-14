@@ -4,7 +4,6 @@ import java.util.Stack;
 
 public class Pile {
     private Stack<Card> stack = new Stack<>();
-    private Card top;
     private Card second;
     private Card third;
     private Card bottom;
@@ -13,15 +12,16 @@ public class Pile {
     private boolean inChallenge; //erm used to check if someone challenged another
 
     public Pile() {
-        top = null;
         second = null;
         third = null;
         bottom = null;
         inChallenge = false;
     }
 
-    public void add(Card card){
-
+    public void add(Card card) {
+        third = second;
+        second = stack.peek();
+        stack.add(card);
     }
 
     /**
