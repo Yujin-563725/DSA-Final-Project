@@ -1,3 +1,5 @@
+package com.example.dsafinalproject;
+
 public class Card {
     private int num;
 
@@ -13,21 +15,6 @@ public class Card {
             return true;
         } else {
             return false;
-        }
-    }
-
-    /**
-     * When the card is a face value, return the correct
-     * amount of chances each face should return.
-     *
-     * @return number of chances a face card will give
-     */
-    public int getChances(){
-        if (isFace()){
-            return num - 10;
-        }
-        else {
-            return 0;
         }
     }
 

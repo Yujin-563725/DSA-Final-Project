@@ -6,7 +6,6 @@ import java.util.Queue;
 public class Deck {
     private Queue<Card> queue = new ArrayDeque<>();
 
-
     /**
      * Create a Queue that initially stores cards into a
      * list, then use collections shuffle to randomize
@@ -14,7 +13,17 @@ public class Deck {
      * Then split the deck into two, giving half to
      * each player. (TWO PLAYERS!)
      */
-    public Deck() {
+    public Deck(int[] cards) {
+        for (int num : cards) {
+            queue.add(new Card(num));
+        }
+    }
 
+    public void add(Card card) {
+        queue.offer(card);
+    }
+
+    public Card remove() {
+        return queue.poll();
     }
 }
