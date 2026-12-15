@@ -4,7 +4,7 @@ import java.util.ArrayDeque;
 import java.util.Queue;
 
 public class Deck {
-    private Queue<Card> queue = new ArrayDeque<>();
+    private Queue<Card> queue;
 
     /**
      * Create a Queue that initially stores cards into a
@@ -14,9 +14,7 @@ public class Deck {
      * each player. (TWO PLAYERS!)
      */
     public Deck(ArrayList<Integer> cards) {
-        for (Integer num : cards) {
-            queue.add(new Card(num));
-        }
+        queue = new ArrayDeque<>(cards);
     }
 
     public void add(Card card) {
