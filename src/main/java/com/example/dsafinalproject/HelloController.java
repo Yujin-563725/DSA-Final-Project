@@ -7,21 +7,23 @@ import javafx.scene.control.Label;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class HelloController {
+    @FXML private Label welcomeText;
     private int n;
-    @FXML
-    private Label welcomeText;
+    private Pile pile;
+    private Deck p1;
+    private Deck p2;
 
-    @FXML
-    protected void onHelloButtonClick() {
+    @FXML protected void onHelloButtonClick() {
         welcomeText.setText("Welcome to JavaFX Application!");
     }
 
     @FXML public void initialize() {
         Timeline timeline = new Timeline();
 
-        Pile pile = new Pile();
+        pile = new Pile();
         ArrayList<Integer> totalcards = new ArrayList<>();
 
         pile.add(new Card(1));
@@ -31,6 +33,9 @@ public class HelloController {
             totalcards.add(i);
             totalcards.add(i);
         }
+        Collections.shuffle(totalcards);
+        p1 = new Deck(totalcards.subList(0,26));
+        p2 = new Deck(totalcards.subList(26,52));
 
         KeyFrame keyframe = new KeyFrame(Duration.millis(1000.0/60.0), event -> {
 
