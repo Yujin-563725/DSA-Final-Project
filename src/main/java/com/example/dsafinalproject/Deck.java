@@ -13,8 +13,8 @@ public class Deck {
      * Then split the deck into two, giving half to
      * each player. (TWO PLAYERS!)
      */
-    public Deck(int[] cards) {
-        for (int num : cards) {
+    public Deck(ArrayList<Integer> cards) {
+        for (Integer num : cards) {
             queue.add(new Card(num));
         }
     }
