@@ -23,8 +23,8 @@ public class Pile implements Iterable<Card> {
 
     public void add(Card card) {
         third = second;
-        second = stack.peek();
-        stack.add(card);
+        if (!stack.isEmpty()) {second = stack.peek();}
+        stack.push(card);
     }
 
     /**
@@ -118,7 +118,7 @@ public class Pile implements Iterable<Card> {
         private Iterator<Card> itr;
 
         public CardIterator() {
-
+            itr = stack.iterator();
         }
 
         @Override
@@ -130,7 +130,6 @@ public class Pile implements Iterable<Card> {
         public Card next() {
             return itr.next();
         }
-
     }
 
 
