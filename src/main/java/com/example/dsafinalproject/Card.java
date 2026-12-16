@@ -4,6 +4,12 @@ import javafx.scene.image.Image;
 
 import java.util.Objects;
 
+/**
+ * One playing card in the game.
+ * A card only stores its number; Suits + colors don't matter.
+ * (1 = Ace, 2-10 = # cards, 11 = Jack...)
+ * The card images are loaded once and shared.
+ */
 public class Card {
     private static final Image img1 = new Image(Objects.requireNonNull(Card.class.getResourceAsStream("/com/example/dsafinalproject/cards/1.png")));
     private static final Image img2  = new Image(Objects.requireNonNull(Card.class.getResourceAsStream("/com/example/dsafinalproject/cards/2.png")));
@@ -21,13 +27,30 @@ public class Card {
     public static final Image img14 = new Image(Objects.requireNonNull(Card.class.getResourceAsStream("/com/example/dsafinalproject/cards/14.png")));
     private final int num;
 
+    /**
+     * Makes a new card with the given number.
+     * @param num (The card's number.)
+     */
     public Card(int num){this.num = num;}
 
+    /**
+     * Gets the number of this card.
+     * @return the card's number.
+     */
     public int getValue(){return num;}
 
+    /**
+     * Checks if the card is a face card.
+     * Ace counts as a face card since it can start challenges. (Why num == 1 is counted!)
+     * @return true if the card is an Ace, Jack, Queen, or King.
+     */
     //Face values go above 10
     public boolean isFace() {return num == 1 || num >= 11;}
 
+    /**
+     * Gets the picture that matches a card's number.
+     * @return The PNG of the card. OR the card back if the number isn't 1-13.
+     */
     public Image getIMG() {
         switch (num) {
             case 1:
@@ -60,6 +83,17 @@ public class Card {
         return img14;
     }
 
+    /**
+     * Checks if this card has the same # as another card.
+     * @param card (The card to compare with.)
+     * @return true if valid.
+     */
     public boolean equals(Card card){return num == card.getValue();}
+
+    /**
+     * Checks if this card has the given number.
+     * @param number (The number to compare with.)
+     * @return true if valid.
+     */
     public boolean equals (int number) {return num == number;}
 }
