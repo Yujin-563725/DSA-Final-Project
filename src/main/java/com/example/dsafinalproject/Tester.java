@@ -2,7 +2,14 @@ package com.example.dsafinalproject;
 
 import java.util.*;
 
+/**
+ * Tests for the Card, Deck, and Pile classes.
+ */
 public class Tester {
+    /**
+     * Runs all the tests and prints the results.
+     * @param args (Command line arguments.)
+     */
     public static void main(String[] args) {
         // Test Card class
         System.out.println("Testing Card Class");
