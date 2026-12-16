@@ -165,9 +165,7 @@ public class Pile implements Iterable<Card> {
     public void update(Card card) {
         add(card);
         if (card.isFace()) {setCounter(card);}
-        else if (counter > 0) {
-            counter--;
-        }
+        else if (counter > 0) {counter--;}
     }
 
     /**
@@ -225,7 +223,7 @@ public class Pile implements Iterable<Card> {
      * Burned cards are not counted.
      * @return # of cards in a stack.
      */
-    public int size() {return stack.size();}
+    public int size() {return stack.size() + burned.size();}
 
     /**
      * Lists the card #'s in the pile.
