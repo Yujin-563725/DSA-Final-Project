@@ -1,11 +1,13 @@
 package com.example.dsafinalproject;
 
+import java.util.ArrayList;
 import java.util.NoSuchElementException;
 import java.util.Stack;
 import java.util.Iterator;
 
 public class Pile implements Iterable<Card> {
-    public Stack<Card> stack = new Stack<>();
+    public Stack<Card> stack;
+    public ArrayList<Card> burned;
     public Card second;
     public Card third;
     public Card bottom;
@@ -14,6 +16,8 @@ public class Pile implements Iterable<Card> {
     public boolean reset;
 
     public Pile() {
+        stack = new Stack<>();
+        burned = new ArrayList<>();
         second = null;
         third = null;
         bottom = null;
@@ -26,6 +30,8 @@ public class Pile implements Iterable<Card> {
         if (!stack.isEmpty()) {second = stack.peek();}
         stack.push(card);
     }
+
+    public void burn(Card card) {burned.add(card);}
 
     /**
      * True when the challenged player runs out of chances
@@ -81,11 +87,7 @@ public class Pile implements Iterable<Card> {
 
     // Giving all the cards to the winner's hand and resets the pile.
     public void giveTo(Deck deck){
-        Iterator<Card> itr = this.iterator();
-        while (itr.hasNext()) {
-            Card cur = itr.next();
-            deck.add(cur);
-        }
+        for (Card cur : this) {deck.add(cur);}
         stack = new Stack<>();
         second = null;
         third = null;
@@ -107,25 +109,24 @@ public class Pile implements Iterable<Card> {
     }
 
     @Override
-    public Iterator<Card> iterator() {
-        return new CardIterator();
-    }
+    public Iterator<Card> iterator() {return new CardIterator();}
 
     private class CardIterator implements Iterator<Card> {
-        private Iterator<Card> itr;
+        private final Iterator<Card> itr;
+        private final Iterator<Card> itr2;
 
         public CardIterator() {
             itr = stack.iterator();
+            itr2 = burned.iterator();
         }
 
         @Override
-        public boolean hasNext() {
-            return itr.hasNext();
-        }
+        public boolean hasNext() {return itr.hasNext() || itr2.hasNext();}
 
         @Override
         public Card next() {
-            return itr.next();
+            if (itr.hasNext()) {return itr.next();}
+            return itr2.next();
         }
     }
 

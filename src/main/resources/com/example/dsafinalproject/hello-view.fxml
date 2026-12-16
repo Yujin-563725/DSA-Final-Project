@@ -7,12 +7,32 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.Box?>
 <HBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.dsafinalproject.HelloController" fx:id="root">
-    <Label fx:id="p1Count"/>
+    <Region style="-fx-min-width: 20px"/>
+    <VBox alignment="CENTER">
+        <Label fx:id="p1Count" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <VBox style="-fx-padding: 10px" fx:id="p1Box">
+            <ImageView fx:id="p1IMG"/>
+        </VBox>
+    </VBox>
     <Region HBox.hgrow="ALWAYS"/>
-    <Label fx:id="pileCount"/>
-    <Label fx:id="info"/>
+    <VBox alignment="CENTER">
+        <Label fx:id="pileCount" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <VBox fx:id="pileBox" style="-fx-padding: 10px">
+            <ImageView fx:id="pileIMG"/>
+        </VBox>
+        <Label fx:id="time" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <Label fx:id="info"/>
+    </VBox>
     <Region HBox.hgrow="ALWAYS"/>
 <!--    <Button text="Hello!"/>-->
-    <Label fx:id="p2Count"/>
+    <VBox alignment="CENTER">
+        <Label fx:id="p2Count" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <VBox style="-fx-padding: 10px" fx:id="p2Box">
+            <ImageView fx:id="p2IMG"/>
+        </VBox>
+    </VBox>
+    <Region style="-fx-min-width: 20px"/>
 </HBox>

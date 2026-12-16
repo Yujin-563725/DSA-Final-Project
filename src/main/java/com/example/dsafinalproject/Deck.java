@@ -14,14 +14,12 @@ public class Deck {
      * Then split the deck into two, giving half to
      * each player. (TWO PLAYERS!)
      */
-    public Deck(List<Integer> nums) {
-        for (Integer num : nums) {add(new Card(num));}
-    }
+    public Deck(List<Integer> nums) {for (Integer num : nums) {add(new Card(num));}}
 
     public void add(Card card) {queue.offer(card);}
     public Card remove() {return queue.poll();}
 
-    public void burn(Pile pile) {pile.add(remove());}
+    public void burn(Pile pile) {pile.burn(remove());}
 
     public int size() {return queue.size();}
 }
