@@ -14,6 +14,13 @@ import javafx.util.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 
+/**
+ * Controls the game screen and runs the game.
+ * Deals the cards, senses key presses, and updates the screen 60 times per sec.
+ *
+ * Controls: Player 1 plays a card with Key A and slaps with Key S.
+ *           Player 2 plays a card with Key K and slaps with Key L.
+ */
 public class HelloController {
     @FXML private Label p1Count;
     @FXML private Label p2Count;
@@ -32,21 +39,46 @@ public class HelloController {
     private Deck p1;
     private Deck p2;
 
+    // True when it's player 1's turn to play a card.
     boolean isTurnP1 = true;
+    // True if the A key (player 1 play) was pressed this frame.
     boolean A = false;
+    // True if the K key (player 2 play) was pressed this frame.
     boolean K = false;
+    // True if the S key (player 1 slap) was pressed this frame.
     boolean S = false;
+    // True if the L key (player 2 slap) was pressed this frame.
     boolean L = false;
+    // True if A was pressed last frame, so one press only counts once.
     boolean pA = false;
+    // True if K was pressed last frame, so one press only counts once.
     boolean pK = false;
+    // True if S was pressed last frame, so one press only counts once.
     boolean pS = false;
+    // True if L was pressed last frame, so one press only counts once.
     boolean pL = false;
+    // Becomes true when a player runs out of cards and the game ends.
     boolean stop = false;
+    // Time (in milliseconds) when the last card was played.
     long lastMove = 0;
+    // Time (in milliseconds) when the last card was burned.
     long lastBurn = 0;
+    // Shortest time (in milliseconds) allowed between two plays.
     static final long minTime = 500;
+    // How long (in milliseconds) the pile flashes red after a burn.
     static final long burnTime = 250;
 
+    /**
+     * Sets up the game.
+     * JavaFX calls this after the FXML file is loaded.
+     * Shuffles the deck, splits the cards, sets up key listener, and starts the
+     * game check loop.
+     *
+     * Each frame, the loop that allows plays to run, validation checker for slaps,
+     * notices when it's valid or a burn, ends the game when a player
+     * has no cards left, updates the images, updates the counts
+     * and timer on the screen.
+     */
     @FXML public void initialize() {
         Timeline timeline = new Timeline();
         p1IMG.setImage(Card.img14);
