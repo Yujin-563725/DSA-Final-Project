@@ -6,11 +6,11 @@ import java.util.Stack;
 import java.util.Iterator;
 
 public class Pile implements Iterable<Card> {
-    public Stack<Card> stack;
-    public ArrayList<Card> burned;
-    public Card second;
-    public Card third;
-    public Card bottom;
+    private Stack<Card> stack;
+    private ArrayList<Card> burned;
+    private Card second;
+    private Card third;
+    private Card bottom;
 
     public int counter;
     public boolean reset;
@@ -99,16 +99,12 @@ public class Pile implements Iterable<Card> {
         reset = false;
     }
 
-    public boolean update(Card card) {
-//        if (skip) {skip = false; return false;}
+    public void update(Card card) {
         add(card);
         if (card.isFace()) {setCounter(card);}
         else if (counter > 0) {
             counter--;
-        } else if (checkCounter()) {
-            return true;
         }
-        return false;
     }
 
     @Override
@@ -140,4 +136,11 @@ public class Pile implements Iterable<Card> {
     }
 
     public int size() {return stack.size();}
+
+    @Override
+    public String toString() {
+        String out = "";
+        for (Card cur : this) {out += cur.getValue() + " ";}
+        return out;
+    }
 }

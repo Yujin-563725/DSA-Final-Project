@@ -1,6 +1,7 @@
 package com.example.dsafinalproject;
 
 import java.util.ArrayDeque;
+import java.util.Iterator;
 import java.util.Queue;
 import java.util.List;
 
@@ -22,4 +23,14 @@ public class Deck {
     public void burn(Pile pile) {pile.burn(remove());}
 
     public int size() {return queue.size();}
+
+    @Override
+    public String toString() {
+        String out = "";
+        for (Card card : queue) {
+            int n = card.getValue();
+            out += n + " ";
+        }
+        return out;
+    }
 }

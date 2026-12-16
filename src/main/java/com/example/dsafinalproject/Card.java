@@ -19,7 +19,7 @@ public class Card {
     private static final Image img12 = new Image(Objects.requireNonNull(Card.class.getResourceAsStream("/com/example/dsafinalproject/cards/12.png")));
     private static final Image img13 = new Image(Objects.requireNonNull(Card.class.getResourceAsStream("/com/example/dsafinalproject/cards/13.png")));
     public static final Image img14 = new Image(Objects.requireNonNull(Card.class.getResourceAsStream("/com/example/dsafinalproject/cards/14.png")));
-    private int num;
+    private final int num;
 
     public Card(int num){this.num = num;}
 
