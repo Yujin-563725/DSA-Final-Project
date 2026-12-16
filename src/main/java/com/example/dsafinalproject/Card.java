@@ -26,7 +26,7 @@ public class Card {
     public int getValue(){return num;}
 
     //Face values go above 10
-    public boolean isFace() {return num == 0 || num >= 11;}
+    public boolean isFace() {return num == 1 || num >= 11;}
 
     public Image getIMG() {
         switch (num) {

@@ -44,8 +44,8 @@ public class HelloController {
     boolean stop = false;
     long lastMove = 0;
     long lastBurn = 0;
-    static final long minTime = 1000;
-    static final long burnTime = 500;
+    static final long minTime = 500;
+    static final long burnTime = 250;
 
     @FXML public void initialize() {
         Timeline timeline = new Timeline();
@@ -90,7 +90,7 @@ public class HelloController {
                     if (A && !pA && System.currentTimeMillis()-lastMove > minTime) {
                         System.out.println("p1 played");
                         pile.update(p1.remove());
-                        if (pile.checkCounter()) {pile.giveTo(p1); isTurnP1 = false;}
+                        if (pile.checkCounter()) {pile.giveTo(p2); isTurnP1 = false;}
                         if (pile.reset) {isTurnP1 = false; pile.reset = false;}
                         else if (pile.counter == -1) {isTurnP1 = false;}
                         lastMove = System.currentTimeMillis();
@@ -105,7 +105,7 @@ public class HelloController {
                     if (K && !pK && System.currentTimeMillis()-lastMove > minTime) {
                         System.out.println("p2 played");
                         pile.update(p2.remove());
-                        if (pile.checkCounter()) {pile.giveTo(p2); isTurnP1 = true;}
+                        if (pile.checkCounter()) {pile.giveTo(p1); isTurnP1 = true;}
                         if (pile.reset) {isTurnP1 = true; pile.reset = false;}
                         else if (pile.counter == -1) {isTurnP1 = true;}
                         lastMove = System.currentTimeMillis();
@@ -150,8 +150,8 @@ public class HelloController {
                 time.setText(String.format("%05.2f", timeLeft<0 ? 0 : timeLeft));
                 p1Count.setText(Integer.toString(p1.size()));
                 p2Count.setText(Integer.toString(p2.size()));
-                pileCount.setText(Integer.toString(pile.getTop().getValue()));
-                info.setText(String.format("%d %b %b %b %d", pile.counter, isTurnP1, pile.reset, stop, System.currentTimeMillis()-lastMove));
+                pileCount.setText(Integer.toString(pile.size()));
+//                info.setText(String.format("%d %b %b %b %d", pile.counter, isTurnP1, pile.reset, stop, System.currentTimeMillis()-lastMove));
             }
         });
         timeline.getKeyFrames().add(keyframe);

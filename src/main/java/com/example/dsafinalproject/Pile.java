@@ -28,6 +28,7 @@ public class Pile implements Iterable<Card> {
     public void add(Card card) {
         third = second;
         if (!stack.isEmpty()) {second = stack.peek();}
+        else {bottom = card;}
         stack.push(card);
     }
 
@@ -67,13 +68,14 @@ public class Pile implements Iterable<Card> {
         return getTop().equals(bottom);
     }
     private boolean checkMarriage() {
+        if (second == null) {return false;}
         if (getTop().equals(12)) {return second.equals(13);}
         else if (getTop().equals(13)) {return second.equals(12);}
         return false;
     }
 
     private void setCounter(Card card) {
-        if (card.equals(0)) {aceFace();}
+        if (card.equals(1)) {aceFace();}
         else if (card.equals(11)) {jackFace();}
         else if (card.equals(12)) {queenFace();}
         else if (card.equals(13)) {kingFace();}
@@ -88,7 +90,8 @@ public class Pile implements Iterable<Card> {
     // Giving all the cards to the winner's hand and resets the pile.
     public void giveTo(Deck deck){
         for (Card cur : this) {deck.add(cur);}
-        stack = new Stack<>();
+        stack.clear();
+        burned.clear();
         second = null;
         third = null;
         bottom = null;
@@ -135,4 +138,6 @@ public class Pile implements Iterable<Card> {
         if (stack.isEmpty()) {return new Card(0);}
         return stack.peek();
     }
+
+    public int size() {return stack.size();}
 }
