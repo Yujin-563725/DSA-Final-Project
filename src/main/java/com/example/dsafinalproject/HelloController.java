@@ -63,10 +63,14 @@ public class HelloController {
     long lastMove = 0;
     // Time (in milliseconds) when the last card was burned.
     long lastBurn = 0;
+    // Time (in milliseconds) when the last pile was taken.
+    long lastTake = 0;
     // Shortest time (in milliseconds) allowed between two plays.
     static final long minTime = 500;
     // How long (in milliseconds) the pile flashes red after a burn.
     static final long burnTime = 250;
+    // How long (in milliseconds) the pile flashes yellow after a take.
+    static final long takeTime = 250;
 
     /**
      * Sets up the game.
@@ -143,8 +147,23 @@ public class HelloController {
                         lastMove = System.currentTimeMillis();
                     }
                 }
+                if (System.currentTimeMillis()-lastTake > takeTime) {
+                    p1Count.setBackground(new Background(
+                            new BackgroundFill(Color.TRANSPARENT, CornerRadii.EMPTY, Insets.EMPTY)
+                    ));
+                    p2Count.setBackground(new Background(
+                            new BackgroundFill(Color.TRANSPARENT, CornerRadii.EMPTY, Insets.EMPTY)
+                    ));
+                }
+
                 if (S && !pS) {
-                    if (pile.checkValid()) {pile.giveTo(p1); isTurnP1 = true;}
+                    if (pile.checkValid()) {
+                        pile.giveTo(p1); isTurnP1 = true;
+                        p1Count.setBackground(new Background(
+                                new BackgroundFill(Color.YELLOW, CornerRadii.EMPTY, Insets.EMPTY)
+                        ));
+                        lastTake = System.currentTimeMillis();
+                    }
                     else {
                         p1.burn(pile);
                         pileBox.setBackground(new Background(
@@ -154,7 +173,13 @@ public class HelloController {
                     }
                 }
                 if (L && !pL) {
-                    if (pile.checkValid()) {pile.giveTo(p2); isTurnP1 = false;}
+                    if (pile.checkValid()) {
+                        pile.giveTo(p2); isTurnP1 = false;
+                        p2Count.setBackground(new Background(
+                                new BackgroundFill(Color.YELLOW, CornerRadii.EMPTY, Insets.EMPTY)
+                        ));
+                        lastTake = System.currentTimeMillis();
+                    }
                     else {
                         p2.burn(pile);
                         pileBox.setBackground(new Background(
@@ -163,7 +188,6 @@ public class HelloController {
                         lastBurn = System.currentTimeMillis();
                     }
                 }
-                if (L && !pL && pile.checkValid()) {pile.giveTo(p2);}
                 if (p1.size()==0) {stop = true;}
                 if (p2.size()==0) {stop = true;}
 
